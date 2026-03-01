@@ -28,6 +28,18 @@ def test_echo():
     assert "hello world" in result.stdout
 
 
+def test_greet():
+    """Test greet command."""
+    result = subprocess.run(
+        [sys.executable, "main.py", "greet", "--name", "Alice"],
+        capture_output=True,
+        text=True,
+        cwd=".",
+    )
+    assert result.returncode == 0
+    assert "Hello, Alice!" in result.stdout
+
+
 def test_no_command():
     """Test running without command shows help."""
     result = subprocess.run(
